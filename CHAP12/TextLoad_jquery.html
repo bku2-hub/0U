@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이벤트</title>
+  <script src="js/jquery-3.7.1.js"></script>
+  <style>
+    body { font: 14px "맑은고딕", sans-serif; }
+    #output {
+      white-space: pre-wrap; /* 파일의 줄바꿈과 연속 공백 유지 */
+      overflow-wrap: anywhere; /* 긴 단어도 영역 안에서 줄바꿈 */
+    }
+  </style>
+</head>
+<body>
+  <button id="openFileButton">Open</button><br><br>
+  <p class="zoomBtnZone">
+    <button class="zoomOutBtn">-</button>
+    <button class="originBtn">100%</button>
+    <button class="zoomInBtn">+</button>
+  </p>
+  <p class="fontSize">14px</p>
+  <div id="output">....</div>
+
+  <script>
+    $(function () {
+      const DEF_SIZE = 14;
+      const MIN_SIZE = 8;
+      const MAX_SIZE = 30;
+      let baseFontSize = DEF_SIZE;
+
+      function updateOriginBtnText() {
+        let percent = Math.round((baseFontSize / DEF_SIZE) * 100);
+        $(".originBtn").text(percent + "%");
+      }
+
+      $(".zoomBtnZone").on("click", "button", function () {
+        if ($(this).hasClass("zoomOutBtn")) {
+          if (baseFontSize <= MIN_SIZE) return;
+          baseFontSize--;
+        }
+        if ($(this).hasClass("originBtn")) {
+          baseFontSize = DEF_SIZE;
+        }
+        if ($(this).hasClass("zoomInBtn")) {
+          if (baseFontSize >= MAX_SIZE) return;
+          baseFontSize++;
+        }
+
+        $(".fontSize").text(baseFontSize + "px");
+        $("#output").css({ fontSize: baseFontSize + "px" });
+        updateOriginBtnText();
+      });
+
+      $("#openFileButton").on("click", function () {
+        const input = $("<input type='file' accept='text/plain'>");
+        input.on("change", function (event) {
+          const file = event.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = function () {
+            $("#output").text(reader.result);
+          };
+          reader.readAsText(file, "utf8");
+        });
+        input.click();
+      });
+
+      updateOriginBtnText();
+    });
+  </script>
+</body>
+</html>
