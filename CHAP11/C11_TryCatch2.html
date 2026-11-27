@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<script>
+    function runExample(willExcept) {
+        try {
+            document.write("1. try 실행 <br>");
+            willExcept.byebye();
+            } 
+            catch (exception) {
+                document.write("2. catch 실행:" + exception.message + "<br>");
+            }
+            finally {
+                document.write("3. finally 실행<br>");
+            }
+        }
+        document.write("[정상 실행]<br>");
+        
+        runExample({
+            byebye() {
+                document.write("안녕히 가세요! <br>");
+            }
+        });
+        document.write("[예외 발생]<br>");
+        runExample({});
+</script>
+<body>  
+</body>
+</html>
